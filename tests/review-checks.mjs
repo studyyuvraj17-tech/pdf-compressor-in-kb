@@ -109,7 +109,11 @@ test("sitemap contains only the maintained canonical English pages", async () =>
     "/how-it-works/",
     "/privacy-policy/",
     "/terms/",
-    "/disclaimer/"
+    "/disclaimer/",
+    "/guides/",
+    "/guides/pdf-size-budget/",
+    "/guides/compression-test-guide/",
+    "/guides/compression-troubleshooting/"
   ].map((path) => new URL(path, canonicalOrigin).href));
   assert.ok(!sitemap.includes("hreflang="), "unreviewed translated pages should not be advertised as language alternates");
   const cloudflareHeaders = await readFile(new URL("../_headers", import.meta.url), "utf8");
