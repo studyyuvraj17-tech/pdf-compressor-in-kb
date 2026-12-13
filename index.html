@@ -495,27 +495,125 @@ main{padding-top:14px!important;padding-bottom:42px!important}
 }
 </style>
 
+
+<style id="homepage-studio">
+/* Homepage-only layer. All essential information remains visible without JS. */
+body{background:radial-gradient(ellipse at 12% 7%,#eaf0ff,transparent 33%),radial-gradient(ellipse at 88% 13%,#e7faf5,transparent 30%),#f8faff!important}
+main{width:min(100% - 48px,1180px)!important}
+.skip-home{position:absolute;left:16px;top:8px;z-index:9;transform:translateY(-160%);background:#fff;padding:12px;border-radius:8px;color:#123aa6}
+.skip-home:focus{transform:none}
+.site-header{border-bottom:1px solid #dce5f5!important;padding-bottom:16px!important;margin-bottom:26px!important}
+.top-nav a{position:relative;white-space:nowrap}
+.top-nav a:after{content:"";position:absolute;left:10px;right:10px;bottom:2px;height:2px;background:#0540f2;transform:scaleX(0);transition:transform .2s}
+.top-nav a:hover:after,.top-nav a:focus-visible:after{transform:scaleX(1)}
+.home-stage{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:center;gap:clamp(25px,4vw,58px);padding:clamp(22px,4vw,45px);border:1px solid #dce5f5;border-radius:32px;background:linear-gradient(135deg,#f0f5ff,#fff 58%,#effbf7);box-shadow:0 16px 55px #182c6010}
+.home-stage .hero{text-align:left!important;margin:0!important;max-width:none!important;min-width:0}
+.home-stage .hero h1{font-size:clamp(38px,4.9vw,66px)!important;line-height:1.04!important;margin:0 0 16px!important}
+.home-stage .hero .lead{margin:0!important;max-width:440px!important;line-height:1.65!important}
+.home-stage .hero-reassurance{margin:12px 0!important}
+.home-stage .tool{width:100%;min-width:0;max-width:none!important;margin:0!important;padding:clamp(16px,2.3vw,27px)!important;box-shadow:0 18px 55px #1c3a8019!important}
+.home-tool-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 12px;font-size:13px;color:#43516a}
+.home-tool-head strong{font-size:15px}
+.home-local{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:#17684b}
+.home-local:before{content:"";width:8px;height:8px;border-radius:50%;background:#1a936f;box-shadow:0 0 0 4px #1a936f19}
+#drop{position:relative;overflow:hidden;min-height:150px!important}
+#drop:focus-visible{outline:3px solid #5074f4;outline-offset:3px}
+#go:disabled{background:#dbe4fa!important;color:#526383!important;opacity:1!important}
+#out:empty{display:none}
+.home-stage .chips{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.home-stage .chips button:not(.active):hover{color:#153cbd!important;background:#eaf0ff!important}
+.home-stage .chips button.active{color:#fff!important}
+.home-demo{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;max-width:390px;padding:16px;margin:26px 0 0;border:1px solid #dce5f5;border-radius:18px;background:#ffffffb8}
+.home-demo div{min-width:0}
+.home-demo small,.home-demo strong{display:block}
+.home-demo small{font-size:11px;color:#52617a}
+.home-demo strong{font-size:23px;letter-spacing:-.04em}
+.home-demo .demo-track{height:7px;border-radius:9px;background:#e3eafa;margin-top:9px;overflow:hidden}
+.home-demo .demo-track i{display:block;height:100%;background:#0540f2;border-radius:9px;transform-origin:left}
+.home-demo .demo-after i{width:20%;background:#13856c}
+.home-demo .demo-arrow{font-size:24px;color:#0540f2}
+.home-example-label{font-size:11px!important;line-height:1.5!important;margin:7px 0 0!important}
+.home-stage .hero-badge{background:#fff!important}
+.home-stage .hero-badge span{display:inline-block}
+.home-quicknav{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:24px auto 0}
+.home-quicknav a{padding:8px 14px;border:1px solid #dce5f5;background:#fff;border-radius:999px;text-decoration:none;color:#2349a8;font-size:13px;font-weight:650;transition:transform .2s,border-color .2s}
+.home-quicknav a:hover{transform:translateY(-2px);border-color:#7396ed}
+.content{max-width:1060px!important;margin:38px auto 0!important;display:grid;gap:20px}
+.content>section{margin:0!important;padding:clamp(20px,3.7vw,38px)!important}
+.content h2{font-size:clamp(24px,3.5vw,36px)!important;line-height:1.15!important}
+.home-kicker{display:block;font-size:11px;letter-spacing:.12em;color:#2549b9;font-weight:800;text-transform:uppercase;margin-bottom:9px}
+.home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:18px}
+.home-card{min-width:0;padding:20px;border:1px solid #dfe7f5;border-radius:18px;background:#f7faff;transition:transform .22s,box-shadow .22s,border-color .22s}
+.home-card:hover,.home-card:focus-within{transform:translateY(-3px);border-color:#a3b8ee;box-shadow:0 12px 24px #234b9e10}
+.home-card h3{font-size:17px!important;margin:8px 0!important}
+.home-card p{font-size:14px;line-height:1.65;margin:8px 0}
+.home-card .home-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:#e7eeff;color:#2047c5;font-weight:800;font-size:18px}
+.home-card a{display:inline-block;font-size:14px;font-weight:750;margin-top:8px;color:#2148c0}
+.home-planner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:24px;align-items:start}
+.home-fields{display:grid;gap:13px}
+.home-fields label{display:grid;gap:5px;font-size:13px;font-weight:700;color:#27344d}
+.home-fields input,.home-fields select{width:100%;min-height:44px;border:1px solid #c9d6ee;border-radius:10px;background:#fff;color:#17243b;padding:10px 12px;font:inherit}
+.home-answer{padding:20px;background:#eaf1ff;border:1px solid #d0dfff;border-radius:18px}
+.home-answer output{display:block;font-size:clamp(29px,5vw,44px);line-height:1.2;font-weight:800;letter-spacing:-.05em;color:#153ca8}
+.home-answer p{font-size:13px;margin:8px 0}
+#home-apply{width:100%;margin-top:8px}
+.home-checklist{display:grid;gap:8px;margin:15px 0}
+.home-checklist label{display:flex;align-items:flex-start;gap:11px;padding:12px;border:1px solid #e0e7f3;border-radius:12px;color:#293750;cursor:pointer;font-size:14px}
+.home-checklist input{flex:none;width:19px;height:19px;margin:2px 0 0;accent-color:#0540f2}
+.home-checklist label:has(input:checked){background:#f0faf6;border-color:#a7d8c5}
+.home-check-progress{display:flex;gap:10px;align-items:center;font-size:13px;color:#43516a}
+.home-check-progress progress{flex:1;min-width:40px;accent-color:#17684b;height:12px}
+.home-guide-grid .home-card{display:flex;flex-direction:column}
+.home-guide-grid .home-card a{margin-top:auto;padding-top:10px}
+.home-footer{max-width:1060px;margin:32px auto 0!important;text-align:left!important;padding:24px!important;background:white;border:1px solid #dce5f5!important;border-radius:20px}
+.home-footer nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0}
+.home-footer nav a{margin:0!important}
+.home-footer p{margin:6px 0;font-size:13px}
+.pdfkb-consent .pdfkb-secondary,.pdfkb-consent .pdfkb-manage-link,.pdfkb-privacy-settings{background:#fff!important;color:#2349a8!important}
+@keyframes home-enter{from{opacity:.25;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes home-fill{from{transform:scaleX(.1)}to{transform:scaleX(1)}}
+@keyframes home-upload{0%,100%{transform:translateY(0)}45%{transform:translateY(-5px)}}
+@keyframes home-spark{from{transform:rotate(-30deg) scale(.75)}to{transform:rotate(0) scale(1)}}
+@keyframes home-check{from{transform:scale(.98)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:no-preference){
+.home-stage .hero{animation:home-enter .48s ease-out both}
+.home-stage .tool{animation:home-enter .55s .09s ease-out both}
+.home-stage .hero-badge span{animation:home-spark .55s .2s ease-out both}
+.home-demo .demo-track i{animation:home-fill .8s .25s cubic-bezier(.2,.7,.2,1) both}
+#drop:hover:before,#drop:focus-visible:before,#drop.over:before{animation:home-upload .45s ease-out}
+#out .result-card{animation:home-enter .25s ease-out}
+.home-inview{animation:home-enter .5s ease-out both}
+.home-checklist label:has(input:checked){animation:home-check .22s ease-out}
+}
+@media(max-width:900px){.home-stage{grid-template-columns:1fr;gap:18px;padding:22px}.home-stage .hero{text-align:center!important}.home-stage .hero .lead{margin:auto!important}.home-stage .hero-reassurance{margin:8px auto!important}.home-demo,.home-example-label{display:none}.home-stage .tool{max-width:660px!important;margin:auto!important}}
+@media(max-width:650px){main{width:calc(100% - 24px)!important}.home-stage{padding:12px;border-radius:22px;gap:14px}.home-stage .hero h1{font-size:clamp(32px,8vw,44px)!important}.home-stage .hero .lead{font-size:14px!important}.home-stage .tool{padding:12px!important;border-radius:19px!important}.home-stage #drop{min-height:112px!important;padding:14px 10px!important}.home-stage .chips{gap:5px!important}.home-stage .chips button{font-size:11px!important;padding:6px 2px!important;min-height:44px!important}.home-grid,.home-planner{grid-template-columns:1fr}.home-card{padding:15px}.home-quicknav{justify-content:flex-start;gap:6px;margin-top:16px}.home-quicknav a{font-size:12px;padding:7px 10px}.home-footer{padding:16px!important}.content{gap:13px;margin-top:24px!important}.home-tool-head{font-size:12px}.home-local{font-size:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.home-stage *, .home-card,.home-inview,.home-checklist label,#out .result-card{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
+<a class="skip-home" href="#tool">Skip to PDF compressor</a>
 <div class="announcement-bar"><span>Free PDF compression · Your files stay on your device</span><a href="#tool" aria-label="Go to PDF compressor">Try it now ↗</a></div>
 <main>
 <header class="site-header">
 <a class="brand" href="/" aria-label="PDFCompressInKB home"><img src="/assets/logo.svg?v=6" alt="PDFCompressInKB" width="310" height="103"></a>
-<nav class="top-nav" aria-label="Main navigation"><a href="#tool">Compress PDF</a><a href="#how-title">How it works</a><a href="#faq-title">FAQs</a></nav>
+<nav class="top-nav" aria-label="Main navigation"><a href="#tool">Compress</a><a href="#home-planner-title">Size planner</a><a href="/guides/">Guides</a><a href="#faq-title">FAQs</a></nav>
 <a class="header-cta" href="#tool">Compress a PDF <span aria-hidden="true">↗</span></a>
 </header>
 
+<div class="home-stage">
 <section class="hero" aria-labelledby="page-title">
 <span class="hero-badge"><span aria-hidden="true">✦</span> A smarter little PDF tool</span>
-<h1 id="page-title">Big documents.<br><span>Little file sizes.</span></h1>
-<p class="lead">Shrink your PDF to the KB limit you need. Fast, free, and right in your browser.</p>
-<p class="hero-reassurance">No sign-up. No upload. Your files stay on your device.</p>
+<h1 id="page-title">Compress PDF.<br><span>Keep what matters.</span></h1>
+<p class="lead">Reduce your PDF to a target size in KB or MB, compare the result with the original, and check readability before you submit it.</p>
+<p class="hero-reassurance">No sign-up. No document upload to a compression server.</p>
+<div class="home-demo" aria-label="Illustrative size reduction from 500 KB to 100 KB"><div><small>Before</small><strong>500 KB</strong><div class="demo-track" aria-hidden="true"><i style="width:100%"></i></div></div><span class="demo-arrow" aria-hidden="true">→</span><div class="demo-after"><small>Target</small><strong>100 KB</strong><div class="demo-track" aria-hidden="true"><i></i></div></div></div><p class="home-example-label">Illustration only — actual compression depends on your PDF.</p>
 </section>
 
-<div class="tool" id="tool">
-<label id="drop" for="file"><b id="fname">Drop your PDF here or browse</b><small id="fsize">PDF files up to 100 MB · Your file stays on your device</small></label>
+<div class="tool" id="tool" role="region" aria-label="PDF compression tool">
+<div class="home-tool-head"><strong>01 / Choose your PDF</strong><span class="home-local">Local processing</span></div>
+<label id="drop" for="file" tabindex="0" role="button"><b id="fname">Drop your PDF here or browse</b><small id="fsize">PDF files up to 100 MiB · Your file stays on your device</small></label>
 <input type="file" id="file" accept="application/pdf">
-<p class="target-label">Choose a target size</p>
+<p class="target-label">02 / Choose a maximum size</p>
 <div class="chips" id="chips" aria-label="Common PDF target sizes"><button type="button" data-kb="20" aria-pressed="false">20 KB</button><button type="button" data-kb="50" aria-pressed="false">50 KB</button><button type="button" data-kb="100" class="active" aria-pressed="true">100 KB</button><button type="button" data-kb="200" aria-pressed="false">200 KB</button><button type="button" data-kb="300" aria-pressed="false">300 KB</button><button type="button" data-kb="400" aria-pressed="false">400 KB</button><button type="button" data-kb="500" aria-pressed="false">500 KB</button><button type="button" data-kb="1024" aria-pressed="false">1 MB</button></div>
 <p class="target-note">These are maximum file-size limits, not exact output sizes. For example, a 500 KB target may produce a smaller 300 KB PDF if that is the clearest result under the limit.</p>
 <div class="row">
@@ -524,6 +622,8 @@ main{padding-top:14px!important;padding-bottom:42px!important}
 </div>
 <div id="bar" aria-hidden="true"><i></i></div>
 <div id="out" aria-live="polite"></div>
+<noscript><p>Enable JavaScript in your browser to compress PDFs. The guides below are still available.</p></noscript>
+</div>
 </div>
 <div class="trust-strip" aria-label="Key benefits">
   <div class="trust-item"><span aria-hidden="true">✓</span> Files stay on your device</div>
@@ -532,6 +632,7 @@ main{padding-top:14px!important;padding-bottom:42px!important}
 </div>
 <p class="privacy-note">Compression runs in your browser. Very aggressive compression can reduce readability or turn page content into images, so always inspect the downloaded PDF before submitting it.</p>
 
+<nav class="home-quicknav" aria-label="On this page"><a href="#home-planner-title">Calculate a safe limit</a><a href="#home-use-title">Choose by document type</a><a href="#submission-checklist-title">Submission checklist</a><a href="#home-guides-title">Troubleshooting guides</a></nav>
 <div class="content">
 <section aria-labelledby="how-title">
 <h2 id="how-title">How to Compress a PDF to a Specific KB Size</h2>
@@ -542,6 +643,32 @@ main{padding-top:14px!important;padding-bottom:42px!important}
 <li><strong>Download the result:</strong> Download the compressed PDF when processing finishes.</li>
 </ol>
 </section>
+
+
+<section aria-labelledby="home-planner-title">
+<span class="home-kicker">Plan before compressing</span>
+<h2 id="home-planner-title">Find a safe target for your upload limit</h2>
+<p>Some portals treat 100 KB as 100,000 bytes, while this compressor treats it as 102,400 bytes. Use this planner to leave a margin below the portal's limit. It calculates a size target, not a prediction of PDF quality.</p>
+<div class="home-planner">
+<div class="home-fields">
+<label>Maximum size stated by the portal<input id="home-limit" type="number" inputmode="numeric" min="1" max="100000" step="1" value="100"></label>
+<label>How the portal counts size<select id="home-unit"><option value="1000">Decimal KB (1,000 bytes) / unknown</option><option value="1024">Binary KiB (1,024 bytes)</option><option value="1000000">Decimal MB (1,000,000 bytes)</option><option value="1048576">Binary MiB (1,048,576 bytes)</option></select></label>
+<label>Safety margin<select id="home-margin"><option value="0">0% — exact limit</option><option value="5" selected>5% — recommended starting margin</option><option value="10">10% — extra margin</option></select></label>
+</div>
+<div class="home-answer"><span class="home-kicker">Suggested compressor target</span><output id="home-plan-output" for="home-limit home-unit home-margin" aria-live="polite">92 KB</output><p id="home-plan-note">A 100,000-byte limit with a 5% margin allows up to 95,000 bytes; a 92 KB tool target equals 94,208 bytes.</p><button id="home-apply" type="button" disabled>Use this target ↑</button><p>Always inspect the actual output and confirm that the receiving portal accepts it.</p></div>
+</div>
+</section>
+<section aria-labelledby="home-use-title">
+<span class="home-kicker">Document-specific advice</span><h2 id="home-use-title">Choose a compression strategy for your document</h2>
+<p>Different PDFs have different priorities. Start with the largest size the destination permits; use smaller targets only when necessary.</p>
+<div class="home-grid">
+<article class="home-card"><span class="home-icon" aria-hidden="true">01</span><h3>Exam and job applications</h3><p>For a scanned certificate, prioritize small text, seals and identification numbers. If a 100 KB cap applies, use the planner and inspect all pages at 200% zoom. Retake a blurry scan rather than repeatedly compressing it.</p><a href="#home-planner-title">Plan a portal upload</a></article>
+<article class="home-card"><span class="home-icon" aria-hidden="true">02</span><h3>Text PDFs and résumés</h3><p>Export directly from the original word processor when possible. An image-based result can lose selectable text, hyperlinks and accessibility tags, making a résumé harder to search or parse. Try a larger target first.</p><a href="#compression-method-title">Compare compression methods</a></article>
+<article class="home-card"><span class="home-icon" aria-hidden="true">03</span><h3>Scanned reports and receipts</h3><p>Crop empty borders at the source and scan in grayscale only when color carries no important information. A 500 KB limit across 10 pages averages about 50 KB per page before PDF overhead.</p><a href="/guides/pdf-size-budget/">Plan a page-size budget</a></article>
+<article class="home-card"><span class="home-icon" aria-hidden="true">04</span><h3>Signed or fillable forms</h3><p>Keep the original. A PDF re-save may invalidate a cryptographic digital signature, and rasterizing can flatten fields. Compress before signing when permitted, or request an acceptable alternative from the recipient.</p><a href="/how-it-works/">Understand the processing limits</a></article>
+<article class="home-card"><span class="home-icon" aria-hidden="true">05</span><h3>Photos and portfolios</h3><p>Inspect gradients, faces and fine detail. If color or image quality matters more than file size, use a more generous limit or optimize the source images before export. The smallest result is not always the most useful one.</p><a href="/guides/compression-test-guide/">Test the output quality</a></article>
+<article class="home-card"><span class="home-icon" aria-hidden="true">06</span><h3>Already optimized PDFs</h3><p>Some PDFs have little redundant information left. If the target cannot be reached, avoid repeatedly compressing the same output. Return to the original, choose a larger target, or split pages if the recipient permits separate files.</p><a href="/guides/compression-troubleshooting/">Troubleshoot an unmet target</a></article>
+</div></section>
 
 <section aria-labelledby="size-units-title">
 <h2 id="size-units-title">Understand KB, KiB and strict upload limits</h2>
@@ -576,6 +703,13 @@ main{padding-top:14px!important;padding-bottom:42px!important}
 <li><strong>Final upload check:</strong> use the downloaded output, not the original file, and confirm that the portal accepts it.</li>
 </ul>
 <p>If the result is too blurry or remains above the limit, return to the original PDF and try a less aggressive target. Do not submit an unreadable document simply to meet a file-size number.</p>
+<div class="home-checklist" id="home-checklist" aria-label="Interactive final submission checklist">
+<label><input type="checkbox">I opened the downloaded PDF and checked every page.</label>
+<label><input type="checkbox">All required text, images, stamps and codes are readable.</label>
+<label><input type="checkbox">The actual file size and format meet the portal's rules.</label>
+<label><input type="checkbox">Any required links, signatures or form fields still work.</label>
+<label><input type="checkbox">I kept an original copy and selected the correct output file.</label>
+</div><div class="home-check-progress"><progress id="home-check-bar" value="0" max="5" aria-label="Checklist completion"></progress><span id="home-check-status" role="status">0 of 5 checked</span></div><p>Checklist ticks are only a reminder and are not stored. They do not verify the document automatically.</p>
 </section>
 
 <section aria-labelledby="publisher-method-title">
@@ -583,7 +717,8 @@ main{padding-top:14px!important;padding-bottom:42px!important}
 <p>PDFCompressInKB is an independent browser-based utility. The project source code and public issue tracker are available on <a href="https://github.com/studyyuvraj17-tech/pdf-compressor-in-kb" rel="noopener noreferrer">GitHub</a>. The compressor uses browser-side PDF processing libraries; the site does not claim that every PDF can reach every target without quality loss.</p>
 <p>Users can report a bug or suggest an improvement through the <a href="/contact/">contact page</a>. Please do not post private documents or personal information in public issue reports.</p>
 </section>
-\n<section aria-labelledby="why-title">
+
+<section aria-labelledby="why-title">
 <h2 id="why-title">Why Use This PDF Compressor?</h2>
 <div class="benefit-grid">
   <article class="benefit-card"><div class="benefit-icon" aria-hidden="true">↘</div><h3>Choose your size limit</h3><p>Set a target in KB for online forms, recruitment applications, email attachments and document portals.</p></article>
@@ -592,6 +727,12 @@ main{padding-top:14px!important;padding-bottom:42px!important}
 </div>
 </section>
 
+
+<section aria-labelledby="home-guides-title"><span class="home-kicker">Learn and troubleshoot</span><h2 id="home-guides-title">Practical PDF guides</h2><p>Get more from the compressor: plan before uploading, test after compression and diagnose a file that cannot reach its target.</p><div class="home-grid home-guide-grid">
+<article class="home-card"><span class="home-icon" aria-hidden="true">↘</span><h3>PDF size budget</h3><p>Calculate how much space each page can use when a multi-page file has a strict total limit.</p><a href="/guides/pdf-size-budget/">Open size budget guide →</a></article>
+<article class="home-card"><span class="home-icon" aria-hidden="true">✓</span><h3>Compression quality</h3><p>Compare original and compressed pages, check small text and identify important features that may have changed.</p><a href="/guides/compression-test-guide/">Open quality guide →</a></article>
+<article class="home-card"><span class="home-icon" aria-hidden="true">?</span><h3>Troubleshooting</h3><p>Understand protected, complex or already optimized PDFs and learn what to try when the requested limit is unreachable.</p><a href="/guides/compression-troubleshooting/">Open troubleshooting guide →</a></article>
+</div><p><a href="/guides/">Browse all PDF guides</a></p></section>
 <section aria-labelledby="faq-title">
 <h2 id="faq-title">Frequently Asked Questions</h2>
 <details><summary>How can I compress a PDF to 100 KB?</summary><p>Choose your PDF, enter 100 KB as the target size and click Compress PDF. The tool optimizes the PDF toward the selected target.</p></details>
@@ -605,10 +746,8 @@ main{padding-top:14px!important;padding-bottom:42px!important}
 <p>Note: very small target sizes can require visible quality reduction. The tool aims to get close to the target while retaining as much quality as practical.</p>
 </div>
 
-<footer>PDFCompressInKB — Free PDF compression to a target KB or MB size.</footer>
-
-<footer class="site-footer"><strong>PDFCompressInKB</strong><br><div class="other-tools"><strong>Other Free PDF Tools</strong><br><a href="https://pdfemword.online/" target="_blank" rel="noopener">PDF to Word</a></div><a href="/">Home</a> <a href="/about/">About</a> <a href="/contact/">Contact</a> <a href="/how-it-works/">How it works</a> <a href="/privacy-policy/">Privacy Policy</a> <a href="/terms/">Terms</a> <a href="/disclaimer/">Disclaimer</a><br><span>Free browser-based PDF compression to a target KB or MB size.</span></footer>
-<section aria-label="PDF guides"><h2>Practical PDF guides</h2><p>Plan your file size and verify the quality of your compressed document.</p><ul><li><a href="/guides/pdf-size-budget/">PDF size budget calculator</a></li><li><a href="/guides/compression-test-guide/">How to test PDF compression quality</a></li><li><a href="/guides/compression-troubleshooting/">Why your PDF cannot reach its target size</a></li></ul><p><a href="/guides/">All PDF guides</a></p></section></main>
+<footer class="site-footer home-footer"><strong>PDFCompressInKB</strong><p>Independent browser-based PDF tools. Keep your original and inspect the compressed copy before submission.</p><nav aria-label="Footer navigation"><a href="/">Home</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/how-it-works/">How it works</a><a href="/guides/">Guides</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/disclaimer/">Disclaimer</a></nav><p>Related tool: <a href="https://pdfemword.online/" target="_blank" rel="noopener">PDF to Word</a></p></footer>
+</main>
 
 
 <script>
@@ -890,6 +1029,44 @@ async function run(){
 }
 window.addEventListener("beforeunload",function(){if(activeObjectUrl)URL.revokeObjectURL(activeObjectUrl)});
 $("go").addEventListener("click",run);
+})();
+</script>
+
+<script id="homepage-interactions">
+(function(){
+  "use strict";
+  var byId=function(id){return document.getElementById(id)};
+  var limit=byId("home-limit"),unit=byId("home-unit"),margin=byId("home-margin"),output=byId("home-plan-output"),note=byId("home-plan-note"),apply=byId("home-apply"),target=byId("kb"),drop=byId("drop");
+  var planned=0;
+  function recalculate(){
+    var value=Number(limit.value),factor=Number(unit.value),reserve=Number(margin.value);
+    if(!limit.validity.valid||!Number.isInteger(value)||value<1||value>100000){planned=0;output.textContent="Enter a valid limit";note.textContent="Use a whole number between 1 and 100,000.";apply.disabled=true;return;}
+    var portalBytes=value*factor;
+    var allowed=Math.floor(portalBytes*(100-reserve)/100);
+    planned=Math.min(100000,Math.floor(allowed/1024));
+    if(planned<10){output.textContent="Below 10 KB";note.textContent="The suggested target is below this compressor’s minimum of 10 KB. Check the portal rules or use a smaller source file.";apply.disabled=true;return;}
+    output.textContent=planned.toLocaleString("en-US")+" KB";
+    note.textContent=portalBytes.toLocaleString("en-US")+" byte limit; "+allowed.toLocaleString("en-US")+" bytes after the margin. This tool target permits up to "+(planned*1024).toLocaleString("en-US")+" bytes."+(Math.floor(allowed/1024)>100000?" Capped at the compressor's maximum setting.":"");
+    apply.disabled=false;
+  }
+  [limit,unit,margin].forEach(function(el){el.addEventListener("input",recalculate);el.addEventListener("change",recalculate);});
+  recalculate();
+  apply.addEventListener("click",function(){
+    if(planned<10)return;
+    if(target.disabled){note.textContent="Compression is running. Apply the new target after it finishes.";return;}
+    target.value=String(planned);
+    target.dispatchEvent(new Event("input",{bubbles:true}));
+    target.focus({preventScroll:true});
+    byId("tool").scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  });
+  drop.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();if(!byId("file").disabled)byId("file").click();}});
+  var checks=Array.from(byId("home-checklist").querySelectorAll("input"));
+  function updateChecks(){var n=checks.filter(function(c){return c.checked;}).length;byId("home-check-bar").value=n;byId("home-check-status").textContent=n+" of "+checks.length+" checked";}
+  checks.forEach(function(c){c.addEventListener("change",updateChecks);});updateChecks();
+  if("IntersectionObserver" in window&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add("home-inview");observer.unobserve(entry.target);}});},{threshold:.08});
+    document.querySelectorAll(".content>section").forEach(function(section){observer.observe(section);});
+  }
 })();
 </script>
 </body>
