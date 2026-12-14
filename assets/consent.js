@@ -3,6 +3,7 @@
   var KEY = "pdfcompressinkb-privacy-choice-v1";
   var GA_ID = "G-V5LJE3Q2B4";
   var choice = null;
+  window.__pdfkbAnalyticsAllowed = false;
   try { choice = localStorage.getItem(KEY); } catch (e) {}
   var lang = (document.documentElement.lang || "en").toLowerCase().split("-")[0];
   var words = {
@@ -22,6 +23,7 @@
   var t = words[lang] || words.en;
   function el(tag, text) { var n = document.createElement(tag); if (text) n.textContent = text; return n; }
   function updateAnalyticsConsent(granted) {
+    window.__pdfkbAnalyticsAllowed = granted === true;
     if (typeof window.gtag === "function") {
       window.gtag("consent", "update", {
         analytics_storage: granted ? "granted" : "denied",
