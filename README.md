@@ -17,7 +17,7 @@ A target size is not guaranteed for every document. Always inspect the downloade
 - Input file limit: 100 MiB.
 - Page limit for image-based compression: 150 pages.
 - Maximum rendered canvas area per page: 8 million pixels.
-- Compression tries five scales and five JPEG quality settings. This bounds the amount of browser work, but complex PDFs may still take time.
+- Compression tries up to eleven ordered scale and JPEG quality combinations. This bounds the amount of browser work, but complex PDFs may still take time.
 
 These limits are deliberate safeguards for browser memory and responsiveness. The workflow runs locally in the browser; analytics and external library requests are separate website requests.
 
@@ -34,3 +34,10 @@ GitHub Actions runs these checks for pull requests and pushes to `main` or `fix/
 ## Deployment / SEO checks
 
 The homepage canonical URL and sitemap currently use `https://www.pdfcompressinkb.com/`. Before deployment, verify that this is the production hostname, HTTPS works, and redirects consistently resolve to the canonical host. If the production hostname changes, update canonical URLs, hreflang links, structured data and sitemap entries together.
+
+## December 2026 release
+
+- Optional text-preservation mode avoids rendering pages to images. It can return an over-limit output; a structural re-save is not a guarantee that digital signatures remain valid.
+- Synthetic sample PDF generation runs locally and lets users test real output sizes without personal documents. Sample custom compression analytics events are excluded.
+- Exact output bytes and difference from the limit are displayed.
+- Ownership verification uses the existing AdSense publisher ID in a meta tag and ads.txt. Do not enable ads until the site is approved, a Google-certified CMP is configured where required, deployment CSP is updated for the actual approved advertising integration, and ad placement and privacy settings are reviewed. Do not use the analytics-only consent banner for ad consent.
