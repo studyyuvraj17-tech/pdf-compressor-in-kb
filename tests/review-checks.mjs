@@ -175,3 +175,20 @@ test("all maintained pages agree with the redirect destination and sitemap", asy
     assert.equal(file.match(/<link rel="canonical" href="([^"]+)"/i)?.[1], url.href);
   }
 });
+
+
+test("homepage provides a synthetic test file, preservation mode and exact byte results", () => {
+  assert.match(html, /id="sample-pdf"/);
+  assert.match(html, /id="preserve-text"/);
+  assert.match(html, /if\(!result&&preserve\)/);
+  assert.match(html, /Exact output bytes/);
+  assert.match(html, /!sampleSelected&&window\.__pdfkbAnalyticsAllowed===true/);
+});
+
+test("AdSense ownership verification matches the seller record without premature ad loading", async () => {
+  const ads = await readFile(new URL("../ads.txt", import.meta.url), "utf8");
+  const id = html.match(/name="google-adsense-account" content="ca-(pub-\d+)"/)?.[1];
+  assert.ok(id);
+  assert.ok(ads.includes("google.com, " + id + ", DIRECT"));
+  assert.doesNotMatch(html, /<script[^>]*src="https:\/\/pagead2\.googlesyndication\.com/);
+});
