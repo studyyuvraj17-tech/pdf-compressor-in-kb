@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script defer src="/assets/consent.js?v=4"></script>
+<script defer src="/assets/consent.js?v=5"></script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -371,8 +371,8 @@ details{border-color:var(--line)}summary{color:var(--fg)}footer,.site-footer{bor
 
 </style>
 
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5723133469426985"
-     crossorigin="anonymous"></script>
+<!-- Ownership verification only; advertising activation requires approval and configured consent. -->
+<meta name="google-adsense-account" content="ca-pub-5723133469426985">
 <link rel="stylesheet" href="/assets/site-system.css?v=2" media="(min-width: 651px)">
 <style>
 /* Compression preview: inspect the first three pages before downloading. */
@@ -613,6 +613,7 @@ main{width:min(100% - 48px,1180px)!important}
 <div class="home-tool-head"><strong>01 / Choose your PDF</strong><span class="home-local">Local processing</span></div>
 <label id="drop" for="file" tabindex="0" role="button"><b id="fname">Drop your PDF here or browse</b><small id="fsize">PDF files up to 100 MiB · Your file stays on your device</small></label>
 <input type="file" id="file" accept="application/pdf">
+<p class="target-label">Try without a personal file</p><button type="button" id="sample-pdf" class="retry" style="background:transparent;color:inherit;border:1px solid currentColor">Load a sample PDF</button><p id="sample-status" role="status" class="target-note">Creates a synthetic two-page document on your device, with fine print and a detailed image. No personal data is needed.</p>
 <p class="target-label">02 / Choose a maximum size</p>
 <div class="chips" id="chips" aria-label="Common PDF target sizes"><button type="button" data-kb="20" aria-pressed="false">20 KB</button><button type="button" data-kb="50" aria-pressed="false">50 KB</button><button type="button" data-kb="100" class="active" aria-pressed="true">100 KB</button><button type="button" data-kb="200" aria-pressed="false">200 KB</button><button type="button" data-kb="300" aria-pressed="false">300 KB</button><button type="button" data-kb="400" aria-pressed="false">400 KB</button><button type="button" data-kb="500" aria-pressed="false">500 KB</button><button type="button" data-kb="1024" aria-pressed="false">1 MB</button></div>
 <p class="target-note">These are maximum file-size limits, not exact output sizes. For example, a 500 KB target may produce a smaller 300 KB PDF if that is the clearest result under the limit.</p>
@@ -620,6 +621,7 @@ main{width:min(100% - 48px,1180px)!important}
 <div class="num"><input id="kb" type="number" min="10" max="100000" step="1" value="100" inputmode="numeric" aria-label="Custom target size in kilobytes"><span>KB custom</span></div>
 <button id="go" disabled>Compress PDF</button>
 </div>
+<label for="preserve-text" style="display:flex;gap:10px;align-items:flex-start;margin:16px 0;text-align:left"><input type="checkbox" id="preserve-text" style="width:18px;height:18px;flex:none;margin:3px 0 0"><span><strong>Preserve selectable text and document structure</strong><br><small>Try a structural re-save only; do not convert pages to images. The result may exceed your target. Keep originals of digitally signed PDFs.</small></span></label>
 <div id="bar" aria-hidden="true"><i></i></div>
 <div id="out" aria-live="polite"></div>
 <noscript><p>Enable JavaScript in your browser to compress PDFs. The guides below are still available.</p></noscript>
@@ -715,6 +717,7 @@ main{width:min(100% - 48px,1180px)!important}
 <section aria-labelledby="publisher-method-title">
 <h2 id="publisher-method-title">About this tool and its maintenance</h2>
 <p>PDFCompressInKB is an independent browser-based utility. The project source code and public issue tracker are available on <a href="https://github.com/studyyuvraj17-tech/pdf-compressor-in-kb" rel="noopener noreferrer">GitHub</a>. The compressor uses browser-side PDF processing libraries; the site does not claim that every PDF can reach every target without quality loss.</p>
+<p><strong>December 2026 maintenance:</strong> added a text-preservation option, exact-byte results and a synthetic sample for reproducible user-side compression tests. The sample measures actual output on your device; it is not a precomputed performance claim.</p>
 <p>Users can report a bug or suggest an improvement through the <a href="/contact/">contact page</a>. Please do not post private documents or personal information in public issue reports.</p>
 </section>
 
@@ -784,16 +787,44 @@ function loadPdfLibraries(){
 }
 function fmt(b){return b>=1048576?(b/1048576).toFixed(2)+" MB":Math.round(b/1024)+" KB"}
 function say(h){$("out").innerHTML=h}
-function track(name,params){if(typeof window.gtag==="function"){window.gtag("event",name,params||{})}}
+var sampleSelected=false;
+function track(name,params){if(!sampleSelected&&window.__pdfkbAnalyticsAllowed===true&&typeof window.gtag==="function"){window.gtag("event",name,params||{})}}
 function clearPreviousResult(){if(activeObjectUrl){URL.revokeObjectURL(activeObjectUrl);activeObjectUrl=null}say("");progress(null)}
 function progress(p){var b=$("bar");b.style.display=p==null?"none":"block";if(p!=null)b.firstElementChild.style.width=Math.max(0,Math.min(100,Math.round(p*100)))+"%"}
-function setFile(f){
- if(!f)return;
+function setFile(f,isSample){
+ if(busy||!f)return;
+ sampleSelected=isSample===true;
  if(f.type!=="application/pdf"&&!/\.pdf$/i.test(f.name)){file=null;$("go").disabled=true;$("fname").textContent="";$("fsize").textContent="";$("file").value="";say('<span class="err">That is not a PDF.</span>');return}
  if(f.size===0){file=null;$("go").disabled=true;$("fname").textContent="";$("fsize").textContent="";say('<span class="err">The selected file is empty.</span>');return}
  clearPreviousResult();file=f;$("fname").textContent=f.name;$("fsize").textContent=fmt(f.size);$("go").disabled=false;track("pdf_file_selected",{file_size_kb:Math.round(f.size/1024)})
 }
 $("file").addEventListener("change",function(e){setFile(e.target.files[0])});
+$("sample-pdf").addEventListener("click",async function(){
+ if(busy)return;
+ busy=true;$("sample-pdf").disabled=true;$("go").disabled=true;$("file").disabled=true;
+ $("sample-status").textContent="Creating sample PDF…";
+ try{
+  await loadPdfLibraries();
+  var doc=await PDFLib.PDFDocument.create(), font=await doc.embedFont(PDFLib.StandardFonts.Helvetica);
+  var page=doc.addPage([595,842]);
+  page.drawText("PDFCompressInKB - synthetic test document",{x:35,y:790,size:20,font:font});
+  page.drawText("Not a real certificate. Use only for compression testing.",{x:35,y:760,size:12,font:font});
+  [8,10,12,16].forEach(function(size,i){page.drawText("Fine print "+size+" pt: ABC 0123456789",{x:35,y:705-i*36,size:size,font:font});});
+  page.drawText("Check selectable text, thin lines and page order.",{x:35,y:515,size:12,font:font});
+  for(var i=0;i<15;i++)page.drawLine({start:{x:35,y:470-i*8},end:{x:550,y:470-i*8},thickness:.25+i*.08});
+  var canvas=document.createElement("canvas");canvas.width=1200;canvas.height=900;
+  var ctx=canvas.getContext("2d"),pixels=ctx.createImageData(canvas.width,canvas.height),seed=42;
+  for(var p=0;p<pixels.data.length;p+=4){seed=(Math.imul(seed,1664525)+1013904223)>>>0;var x=(p/4)%canvas.width,y=Math.floor(p/4/canvas.width),noise=(seed>>>24)%65;pixels.data[p]=(x/5+noise)%256;pixels.data[p+1]=(y/4+noise)%256;pixels.data[p+2]=(x/8+y/6+noise)%256;pixels.data[p+3]=255;}
+  ctx.putImageData(pixels,0,0);
+  var img=await doc.embedJpg(await (await toBlob(canvas,.96)).arrayBuffer());
+  canvas.width=canvas.height=1;
+  var second=doc.addPage([595,842]);second.drawText("Page 2 - detailed synthetic image",{x:35,y:790,size:17,font:font});second.drawImage(img,{x:35,y:300,width:525,height:393.75});
+  var data=await doc.save({useObjectStreams:true});busy=false;
+  $("file").value="";setFile(new File([data],"synthetic-compression-test.pdf",{type:"application/pdf"}),true);
+  $("sample-status").textContent="Sample loaded: "+data.length.toLocaleString("en-US")+" bytes. Choose a target, compress and compare the actual results.";
+ }catch(e){$("sample-status").textContent="Could not generate the sample. Check your connection and retry.";}
+ finally{busy=false;$("sample-pdf").disabled=false;$("file").disabled=false;$("go").disabled=!file;}
+});
 var drop=$("drop");
 ["dragenter","dragover"].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.add("over")})});
 ["dragleave","drop"].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.remove("over")})});
@@ -910,7 +941,7 @@ async function renderPreview(result,sourceFile,method){
 function addPreview(card,result,sourceFile,method){
  var panel=makeEl("section","preview-panel");panel.setAttribute("aria-label","PDF preview before download");
  var head=makeEl("div","preview-head");head.appendChild(makeEl("strong","","Preview before download"));
- var badge=makeEl("span","preview-badge",method==="image"?"Image-based compression":method==="original"?"No compression needed":"Lossless");
+ var badge=makeEl("span","preview-badge",method==="image"?"Image-based compression":method==="original"?"Original file retained":"Lossless");
  head.appendChild(badge);panel.appendChild(head);
  if(method==="image"){
   panel.appendChild(makeEl("p","preview-warning","This output may lose text selectability and image clarity. Review every page before submitting. Text may be flattened into images."));
@@ -940,12 +971,12 @@ function showResult(result,target,originalSize,note,sourceFile,method){
  var stats=document.createElement("div");stats.className="result-stats";
  function stat(label,value){var el=document.createElement("div");el.className="result-stat";var l=document.createElement("span");l.textContent=label;var v=document.createElement("strong");v.textContent=value;el.appendChild(l);el.appendChild(v);stats.appendChild(el)}
  stat("Original size",fmt(originalSize));stat("Compressed size",(result.size/1024).toFixed(1)+" KB");
- stat("Size reduction",(originalSize>result.size?percent.toFixed(1):"0.0")+"%");stat("Target",(target/1024).toFixed(0)+" KB maximum");card.appendChild(stats);
+ stat("Size reduction",(originalSize>result.size?percent.toFixed(1):"0.0")+"%");stat("Target",(target/1024).toFixed(0)+" KB maximum");stat("Exact output bytes",result.size.toLocaleString("en-US"));stat("Limit difference",Math.abs(target-result.size).toLocaleString("en-US")+" bytes "+(under?"available":"over"));card.appendChild(stats);
  var detail=document.createElement("p");detail.className="result-note";detail.textContent=under?(note||"The output is within your selected size target. Open the downloaded file and check that all text, signatures and details remain readable."):(note||"The output is larger than your selected target. Do not submit it where the size limit is strict.");card.appendChild(detail);
  addPreview(card,result,sourceFile,method||"lossless");
  activeObjectUrl=URL.createObjectURL(result);var name=sourceFile.name.replace(/\.pdf$/i,"").replace(/[\\/:"*?<>|]/g,"_")+"-compressed.pdf";
  var actions=document.createElement("div");actions.className="result-actions";
- var link=document.createElement("a");link.className="dl";link.href=activeObjectUrl;link.download=name;link.textContent="Download compressed PDF";link.addEventListener("click",function(){track("pdf_download_click",{target_met:under,output_size_kb:Math.round(result.size/1024)})});actions.appendChild(link);
+ var link=document.createElement("a");link.className="dl";link.href=activeObjectUrl;link.download=name;link.textContent=method==="original"?"Download original PDF":"Download compressed PDF";link.addEventListener("click",function(){track("pdf_download_click",{target_met:under,output_size_kb:Math.round(result.size/1024)})});actions.appendChild(link);
  if(!under){var retry=document.createElement("button");retry.type="button";retry.className="retry";retry.textContent="Try a larger target ("+(Math.ceil(result.size/1024)+10)+" KB)";retry.addEventListener("click",function(){$("kb").value=Math.min(100000,Math.ceil(result.size/1024)+10);updatePresets();$("kb").focus();say('<span class="warn">Target updated. Click Compress PDF to try again.</span>');});actions.appendChild(retry)}
  if(method==="image"){
   var softer=document.createElement("button");softer.type="button";softer.className="retry";softer.textContent="Try a softer quality";softer.addEventListener("click",function(){
@@ -966,7 +997,8 @@ async function run(){
  if(file.size>100*1024*1024){
   say('<span class="err">This file is larger than the 100 MB browser-processing limit. Please use a smaller PDF.</span>');return;
  }
- busy=true;$("go").disabled=true;$("file").disabled=true;$("kb").disabled=true;
+ busy=true;$("go").disabled=true;$("file").disabled=true;$("kb").disabled=true;$("preserve-text").disabled=true;$("sample-pdf").disabled=true;
+ var preserve=$("preserve-text").checked;
  track("pdf_compression_start",{input_size_kb:Math.round(file.size/1024),target_size_kb:kb});say("Validating PDF…");progress(.02);
  try{
   var bytes=await file.arrayBuffer();
@@ -985,12 +1017,14 @@ async function run(){
    var doc=await PDFLib.PDFDocument.load(bytes,{updateMetadata:false});
    var lossless=new Blob([await doc.save({useObjectStreams:true})],{type:"application/pdf"});
    if(lossless.size<=target){result=lossless;note="Lossless re-save reached the target; the document structure is preserved as supported by pdf-lib."}
+   else if(preserve){result=lossless.size<file.size?lossless:file;method=result===file?"original":"lossless";note="Text-preservation mode: the target was not reached. Pages were not converted to images. Increase the limit or explicitly allow image compression.";}
   }catch(e){
    if(e&&(/encrypted|password/i.test(String(e.message))||e.name==="EncryptedPDFError")){
     throw new Error("encrypted-pdf");
    }
    // Some PDFs cannot be parsed by pdf-lib but can still be rendered by PDF.js.
   }
+  if(!result&&preserve){throw new Error("preserve-unavailable");}
   if(!result){
    method="image";
    say("Preparing PDF for compression…");
@@ -1004,13 +1038,14 @@ async function run(){
    var best=await compressToTarget(pdf,target);
    if(!best||!best.blob)throw new Error("compression-failed");
    result=best.blob;
+   if(result.size>=file.size){result=file;method="original";}
    note=best.fit
     ?"Target reached using image-based compression. Text selection, links, forms, bookmarks and accessibility information may not be preserved."
     :"The smallest tested result is still above your target. Try a larger target to improve readability.";
    if(pdf.destroy)await pdf.destroy();
   }
   progress(1);
-  if(result.size>target)note="Target not reached: the best tested output is still above the limit. You can inspect the result, but do not submit it where the size limit is strict.";
+  if(result.size>target&&!preserve)note="Target not reached: the smallest available output is still above the limit. You can inspect the result, but do not submit it where the size limit is strict.";
   showResult(result,target,file.size,note,file,method);
  }catch(err){
   console.error(err);
@@ -1020,11 +1055,12 @@ async function run(){
   else if(err.message==="encrypted-pdf")message="This PDF is password-protected. Remove its password protection and try again.";
   else if(err.message==="too-many-pages")message="This PDF has more than 150 pages, which exceeds the current browser-processing limit.";
   else if(err.message==="canvas-unavailable")message="Your browser could not create a canvas for this PDF page.";
+  else if(err.message==="preserve-unavailable")message="A structural re-save was not possible. The original was not changed. Choose a larger target or explicitly allow image compression.";
   else if(err.message==="compression-failed")message="Compression could not create a valid output. Try a different PDF.";
   track("pdf_compression_error",{reason:err&&err.message?String(err.message).slice(0,40):"unknown"});
   $("out").textContent=message;
  }finally{
-  progress(null);busy=false;$("go").disabled=!file;$("file").disabled=false;$("kb").disabled=false;
+  progress(null);busy=false;$("go").disabled=!file;$("file").disabled=false;$("kb").disabled=false;$("preserve-text").disabled=false;$("sample-pdf").disabled=false;
  }
 }
 window.addEventListener("beforeunload",function(){if(activeObjectUrl)URL.revokeObjectURL(activeObjectUrl)});
