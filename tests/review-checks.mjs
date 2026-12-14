@@ -60,7 +60,7 @@ test("canonical and sitemap metadata use the production host consistently", asyn
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/i)?.[1];
   assert.ok(canonical, "homepage should declare a canonical URL");
   const host = new URL(canonical).host;
-  assert.equal(host, "pdfcompressinkb.com");
+  assert.equal(host, "www.pdfcompressinkb.com");
   const sitemap = await readFile(new URL("../sitemap.xml", import.meta.url), "utf8");
   const urls = sitemap.split("<loc>").slice(1).map((part) => part.split("</loc>")[0]);
   assert.ok(urls.length > 0, "sitemap should contain URLs");
@@ -158,4 +158,37 @@ test("preview is bounded to three pages and supports comparison and zoom", () =>
   assert.match(html, /previewState\.zoom=Math\.max\(\.65,previewState\.zoom-\.15\)/);
   assert.match(html, /Try a softer quality/);
   assert.match(html, /Adjust target size/);
+});
+
+
+test("privacy consent script is syntactically valid", async () => {
+  const consent = await readFile(new URL("../assets/consent.js", import.meta.url), "utf8");
+  assert.doesNotThrow(() => new Function(consent));
+});
+
+test("all maintained pages agree with the redirect destination and sitemap", async () => {
+  const sitemap = await readFile(new URL("../sitemap.xml", import.meta.url), "utf8");
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]));
+  for (const url of urls) {
+    assert.equal(url.origin, "https://www.pdfcompressinkb.com");
+    const file = await readFile(new URL(".." + url.pathname + "index.html", import.meta.url), "utf8");
+    assert.equal(file.match(/<link rel="canonical" href="([^"]+)"/i)?.[1], url.href);
+  }
+});
+
+
+test("homepage provides a synthetic test file, preservation mode and exact byte results", () => {
+  assert.match(html, /id="sample-pdf"/);
+  assert.match(html, /id="preserve-text"/);
+  assert.match(html, /if\(!result&&preserve\)/);
+  assert.match(html, /Exact output bytes/);
+  assert.match(html, /!sampleSelected&&window\.__pdfkbAnalyticsAllowed===true/);
+});
+
+test("AdSense ownership verification matches the seller record without premature ad loading", async () => {
+  const ads = await readFile(new URL("../ads.txt", import.meta.url), "utf8");
+  const id = html.match(/name="google-adsense-account" content="ca-(pub-\d+)"/)?.[1];
+  assert.ok(id);
+  assert.ok(ads.includes("google.com, " + id + ", DIRECT"));
+  assert.doesNotMatch(html, /<script[^>]*src="https:\/\/pagead2\.googlesyndication\.com/);
 });

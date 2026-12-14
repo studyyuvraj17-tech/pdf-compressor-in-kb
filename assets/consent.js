@@ -3,6 +3,7 @@
   var KEY = "pdfcompressinkb-privacy-choice-v1";
   var GA_ID = "G-V5LJE3Q2B4";
   var choice = null;
+  window.__pdfkbAnalyticsAllowed = false;
   try { choice = localStorage.getItem(KEY); } catch (e) {}
   var lang = (document.documentElement.lang || "en").toLowerCase().split("-")[0];
   var words = {
@@ -22,6 +23,7 @@
   var t = words[lang] || words.en;
   function el(tag, text) { var n = document.createElement(tag); if (text) n.textContent = text; return n; }
   function updateAnalyticsConsent(granted) {
+    window.__pdfkbAnalyticsAllowed = granted === true;
     if (typeof window.gtag === "function") {
       window.gtag("consent", "update", {
         analytics_storage: granted ? "granted" : "denied",
@@ -121,7 +123,8 @@
   }
   function installStyles() {
     var style = el("style");
-    style.textContent = ".pdfkb-consent{box-sizing:border-box;position:static;z-index:auto;width:100%;max-width:100%;margin:12px 0 0;padding:14px 16px;background:#fff;color:#172033;border:1px solid #d7deea;border-radius:10px;box-shadow:none;font:13px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;text-align:left}.pdfkb-consent h2{display:block;margin:0 0 5px;font-size:14px;line-height:1.3;color:#172033}.pdfkb-consent p{display:block;margin:0 0 8px;color:#48556b}.pdfkb-consent a{display:inline-block;color:#204eaf;text-decoration:underline;margin:0 10px 0 0;white-space:nowrap}.pdfkb-consent-actions,.pdfkb-prefs{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.pdfkb-consent-actions{margin-top:8px}.pdfkb-consent button,.pdfkb-prefs button{min-height:32px;padding:6px 10px;border-radius:7px;border:1px solid #ccd5e3;font:600 12px/1.2 system-ui;cursor:pointer}.pdfkb-consent .pdfkb-primary{background:#2457c5;border-color:#2457c5;color:white}.pdfkb-consent .pdfkb-secondary{background:white;color:#24324a}.pdfkb-consent .pdfkb-manage-link{min-height:0;padding:4px 0;border:0;background:transparent;color:#2457c5;text-decoration:underline;font:500 12px/1.3 system-ui;box-shadow:none}.pdfkb-consent .pdfkb-manage-link:hover{background:transparent}.pdfkb-prefs[hidden]{display:none!important}.pdfkb-prefs{margin-top:8px;padding-top:8px;border-top:1px solid #e1e6ef;justify-content:space-between;gap:8px}.pdfkb-prefs label{display:flex;align-items:center;gap:7px;font-size:12px}.pdfkb-prefs input{margin:0}.pdfkb-privacy-settings{display:inline-flex;align-items:center;min-height:0;margin:10px 12px 0 0;padding:0;border:0;border-radius:0;background:transparent;color:#2457c5;font:500 13px/1.4 system-ui;text-decoration:underline;box-shadow:none;cursor:pointer}.pdfkb-privacy-settings[hidden]{display:none!important}.pdfkb-consent button:focus-visible,.pdfkb-privacy-settings:focus-visible{outline:3px solid #2457c5;outline-offset:2px}";\n    document.head.appendChild(style);
+    style.textContent = ".pdfkb-consent{box-sizing:border-box;position:static;z-index:auto;width:100%;max-width:100%;margin:12px 0 0;padding:14px 16px;background:#fff;color:#172033;border:1px solid #d7deea;border-radius:10px;box-shadow:none;font:13px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;text-align:left}.pdfkb-consent h2{display:block;margin:0 0 5px;font-size:14px;line-height:1.3;color:#172033}.pdfkb-consent p{display:block;margin:0 0 8px;color:#48556b}.pdfkb-consent a{display:inline-block;color:#204eaf;text-decoration:underline;margin:0 10px 0 0;white-space:nowrap}.pdfkb-consent-actions,.pdfkb-prefs{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.pdfkb-consent-actions{margin-top:8px}.pdfkb-consent button,.pdfkb-prefs button{min-height:32px;padding:6px 10px;border-radius:7px;border:1px solid #ccd5e3;font:600 12px/1.2 system-ui;cursor:pointer}.pdfkb-consent .pdfkb-primary{background:#2457c5;border-color:#2457c5;color:white}.pdfkb-consent .pdfkb-secondary{background:white;color:#24324a}.pdfkb-consent .pdfkb-manage-link{min-height:0;padding:4px 0;border:0;background:transparent;color:#2457c5;text-decoration:underline;font:500 12px/1.3 system-ui;box-shadow:none}.pdfkb-consent .pdfkb-manage-link:hover{background:transparent}.pdfkb-prefs[hidden]{display:none!important}.pdfkb-prefs{margin-top:8px;padding-top:8px;border-top:1px solid #e1e6ef;justify-content:space-between;gap:8px}.pdfkb-prefs label{display:flex;align-items:center;gap:7px;font-size:12px}.pdfkb-prefs input{margin:0}.pdfkb-privacy-settings{display:inline-flex;align-items:center;min-height:0;margin:10px 12px 0 0;padding:0;border:0;border-radius:0;background:transparent;color:#2457c5;font:500 13px/1.4 system-ui;text-decoration:underline;box-shadow:none;cursor:pointer}.pdfkb-privacy-settings[hidden]{display:none!important}.pdfkb-consent button:focus-visible,.pdfkb-privacy-settings:focus-visible{outline:3px solid #2457c5;outline-offset:2px}";
+    document.head.appendChild(style);
   }
   function ensureSiteFavicon() {
     var favicon = document.querySelector("link[rel~=\"icon\"]");
