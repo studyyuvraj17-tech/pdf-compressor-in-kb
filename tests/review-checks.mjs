@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
 
 const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
@@ -191,4 +191,53 @@ test("AdSense ownership verification matches the seller record without premature
   assert.ok(id);
   assert.ok(ads.includes("google.com, " + id + ", DIRECT"));
   assert.doesNotMatch(html, /<script[^>]*src="https:\/\/pagead2\.googlesyndication\.com/);
+});
+
+test("sitemap includes every indexable directory route and only canonical, non-redirect pages", async () => {
+  const root = new URL("../", import.meta.url);
+  const origin = "https://www.pdfcompressinkb.com";
+  const config = JSON.parse(await readFile(new URL("vercel.json", root), "utf8"));
+  const sitemap = await readFile(new URL("sitemap.xml", root), "utf8");
+  const sitemapURLs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+  assert.equal(new Set(sitemapURLs).size, sitemapURLs.length, "duplicate sitemap URL");
+  const excludedRoots = config.headers
+    .filter(rule => rule.headers.some(h => h.key.toLowerCase() === "x-robots-tag" && /\bnoindex\b/i.test(h.value)))
+    .map(rule => {
+      assert.ok(rule.source.endsWith("/:path*"), "update sitemap audit for new noindex rule syntax");
+      return rule.source.slice(0, -":path*".length);
+    });
+
+  async function collectRoutes(directory, prefix = "/") {
+    const routes = [];
+    for (const entry of await readdir(directory, { withFileTypes: true })) {
+      if (entry.isDirectory() && !entry.name.startsWith(".") && entry.name !== "node_modules") {
+        routes.push(...await collectRoutes(new URL(entry.name + "/", directory), prefix + entry.name + "/"));
+      } else if (entry.isFile() && entry.name === "index.html") {
+        routes.push([prefix, await readFile(new URL(entry.name, directory), "utf8")]);
+      }
+    }
+    return routes;
+  }
+
+  const routes = new Map(await collectRoutes(root));
+  const expectedURLs = [];
+  for (const [path, page] of routes) {
+    const canonical = page.match(/<link rel="canonical" href="([^"]+)"/i)?.[1];
+    const metaNoindex = /<meta\b(?=[^>]*\bname=["'](?:robots|googlebot)["'])(?=[^>]*\bnoindex\b)[^>]*>/i.test(page);
+    const redirect = /<meta\b(?=[^>]*\bhttp-equiv=["']refresh["'])[^>]*>/i.test(page);
+    if (redirect) {
+      assert.ok(canonical, `redirect should name its canonical destination: ${path}`);
+      const target = new URL(canonical);
+      assert.equal(target.origin, origin);
+      const destination = routes.get(target.pathname);
+      assert.ok(destination, `redirect target should exist: ${path}`);
+      assert.doesNotMatch(destination, /<meta\b(?=[^>]*\bhttp-equiv=["']refresh["'])[^>]*>/i);
+      assert.equal(destination.match(/<link rel="canonical" href="([^"]+)"/i)?.[1], canonical,
+        `redirect target should name itself as canonical: ${path}`);
+    }
+    if (metaNoindex || redirect || excludedRoots.some(prefix => path.startsWith(prefix))) continue;
+    assert.equal(canonical, origin + path, `indexable route must be self-canonical: ${path}`);
+    expectedURLs.push(canonical);
+  }
+  assert.deepEqual(sitemapURLs.sort(), expectedURLs.sort());
 });
