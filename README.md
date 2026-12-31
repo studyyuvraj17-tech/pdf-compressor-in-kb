@@ -41,3 +41,9 @@ The homepage canonical URL and sitemap currently use `https://www.pdfcompressink
 - Synthetic sample PDF generation runs locally and lets users test real output sizes without personal documents. Sample custom compression analytics events are excluded.
 - Exact output bytes and difference from the limit are displayed.
 - Ownership verification uses the existing AdSense publisher ID in a meta tag and ads.txt. Do not enable ads until the site is approved, a Google-certified CMP is configured where required, deployment CSP is updated for the actual approved advertising integration, and ad placement and privacy settings are reviewed. Do not use the analytics-only consent banner for ad consent.
+
+## Indexing policy (31 December 2026)
+
+The sitemap contains the maintained English resources, five fully functional size-target tools and 36 localized compressor homepages. The language alternates are reciprocal only among the main language homepages. Repetitive size-range pages, localized size funnels, outdated localized support/legal copies and the mixed-language Dzongkha page remain accessible but carry HTML noindex. Vercel and Cloudflare no longer suppress all language or exact-size routes. The original English support pages remain canonical.
+
+The full target tools share assets/target-compressor.js and assets/target-planner.js, derived from the homepage compressor; localized and range pages share assets/compact-compressor.js. When changing compression behavior, review both implementations and the homepage, then run the regression suite.

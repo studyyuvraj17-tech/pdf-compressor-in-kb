@@ -7,9 +7,6 @@
 /sitemap.xml
   Content-Type: application/xml
 
-# Keep repetitive target-size landing pages out of search until they provide distinct value.
-/compress-pdf-to-*
-  X-Robots-Tag: noindex, follow
-
+# Repetitive range pages remain available but excluded from search.
 /compress-pdf-between-*
   X-Robots-Tag: noindex, follow
